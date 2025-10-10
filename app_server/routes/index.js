@@ -1,22 +1,20 @@
 const express = require('express');
 const router = express.Router();
 
-// Import controller
-const ctrlMain = require('../controllers/main');
+// controllers
+const ctrlLocations = require('../controllers/locations');
+const ctrlOthers = require('../controllers/others'); // ✅ added import
 
-// ✅ Homepage
-router.get('/', ctrlMain.homepage);
+/* Locations list page */
+router.get('/', ctrlLocations.homelist);
 
-// ✅ Login Page
-router.get('/loginpage', ctrlMain.loginPage);
+/* Location info page */
+router.get('/location', ctrlLocations.locationInfo);
 
-// ✅ Profile Page
-router.get('/profilepage', ctrlMain.profilePage);
+/* Add review page */
+router.get('/location/review/new', ctrlLocations.addReview);
 
-// ✅ Vehicle Selection Page
-router.get('/vehileselection', ctrlMain.vehicleSelection);
-
-// ✅ Payment Page
-router.get('/paymentpage', ctrlMain.paymentPage);
+/* Other pages */
+router.get('/about', ctrlOthers.about);
 
 module.exports = router;

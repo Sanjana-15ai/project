@@ -1,51 +1,23 @@
-// Controller for handling vehicle rental logic
-
-// Homepage - list of available vehicles
-const homelist = (req, res) => {
-  res.render('index', { 
-    title: 'Vehicle Renter - Home',
-    message: 'Welcome to Vehicle Renter',
-    vehicles: [
-      { id: 1, name: 'Honda City', type: 'Car', price: 2000 },
-      { id: 2, name: 'Royal Enfield', type: 'Bike', price: 800 },
-      { id: 3, name: 'Toyota Innova', type: 'SUV', price: 3500 }
-    ]
+module.exports.homelist = function(req, res) {
+  res.render('locations-list', { 
+    title: 'Loc8r - find a place to work with wifi',
+    pageHeader: {
+      title: 'Loc8r',
+      strapline: 'Find places to work with wifi near you!'
+    }
   });
 };
 
-// Vehicle details page
-const locationInfo = (req, res) => {
-  res.render('vehicle-details', { 
-    title: 'Vehicle Details',
-    vehicle: { id: req.params.id, name: 'Honda City', type: 'Car', price: 2000 }
+module.exports.locationInfo = function(req, res) {
+  res.render('location-info', { 
+    title: 'Starcups',
+    pageHeader: { title: 'Starcups' }
   });
 };
 
-// ✅ Vehicle selection page
-const vehicleSelection = (req, res) => {
-  res.render('vehicle-selection', { 
-    title: 'Select a Vehicle',
-    vehicles: [
-      { id: 1, name: 'Honda City', type: 'Car', price: 2000 },
-      { id: 2, name: 'Royal Enfield', type: 'Bike', price: 800 },
-      { id: 3, name: 'Toyota Innova', type: 'SUV', price: 3500 }
-    ]
+module.exports.addReview = function(req, res) {
+  res.render('location-review-form', { 
+    title: 'Review Starcups',
+    pageHeader: { title: 'Review Starcups' }
   });
-};
-
-// ✅ Payment gateway page
-const paymentGateway = (req, res) => {
-  res.render('payment', { 
-    title: 'Payment Gateway',
-    amount: req.query.amount || 2000,
-    message: 'Proceed to payment securely.'
-  });
-};
-
-// Export functions
-module.exports = {
-  homelist,
-  locationInfo,
-  vehicleSelection,
-  paymentGateway
 };
